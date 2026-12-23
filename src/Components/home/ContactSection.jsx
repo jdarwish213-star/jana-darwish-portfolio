@@ -202,16 +202,9 @@ const ContactSection = () => {
     const payload = {
       fullName: formData.fullName.trim(),
       email: formData.email.trim(),
-      phone: formData.phone.trim() || "Not provided",
+      phone: formData.phone.trim(),
       message: formData.message.trim(),
     };
-
-    const formattedMessage = [
-      `الاسم: ${payload.fullName}`,
-      `البريد الإلكتروني: ${payload.email}`,
-      `الهاتف / واتساب: ${payload.phone}`,
-      `الرسالة:\n${payload.message}`,
-    ].join("\n");
 
     setIsSending(true);
     setSendError("");
@@ -220,12 +213,7 @@ const ContactSection = () => {
       const res = await fetch("/api/telegram", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: payload.fullName,
-          email: payload.email,
-          phone: payload.phone,
-          message: formattedMessage,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await res.json().catch(() => ({}));
@@ -234,7 +222,10 @@ const ContactSection = () => {
         throw new Error(data.error || "تعذر إرسال الرسالة إلى تليجرام.");
       }
 
-      setSubmittedSummary(payload);
+      setSubmittedSummary({
+        ...payload,
+        phone: payload.phone || "Not provided",
+      });
       setIsConfirmOpen(false);
       setFormData(INITIAL_FORM);
       setTouched({});

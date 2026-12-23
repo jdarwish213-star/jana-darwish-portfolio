@@ -12,19 +12,25 @@ export default async function handler(req, res) {
       .json({ ok: false, error: "Missing Telegram environment variables" });
   }
 
-  const { name, email, message } = req.body || {};
+  const { fullName, name, email, phone, message } = req.body || {};
+  const senderName = (fullName || name || "مستخدم").trim();
+  const senderEmail = (email || "").trim();
+  const senderPhone = (phone || "").trim();
+  const cleanMessage = (message || "").trim();
 
-  if (!message || !message.trim()) {
+  if (!cleanMessage) {
     return res.status(400).json({ ok: false, error: "Message is required" });
   }
 
   const text = [
-    "📩 رسالة جديدة من البورتفوليو",
-    name ? `الاسم: ${name}` : null,
-    email ? `البريد/التواصل: ${email}` : null,
-    `الرسالة:\n${message.trim()}`,
+    `📩 رسالة من ${senderName}`,
+    "",
+    `👤 ${senderName}`,
+    `💬 ${cleanMessage}`,
+    senderEmail ? `✉️ ${senderEmail}` : null,
+    senderPhone ? `📱 ${senderPhone}` : null,
   ]
-    .filter(Boolean)
+    .filter((line) => line !== null)
     .join("\n");
 
   try {
