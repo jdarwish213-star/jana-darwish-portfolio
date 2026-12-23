@@ -144,6 +144,8 @@ const ContactSection = () => {
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState({});
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
+  const [isSending, setIsSending] = useState(false);
+  const [sendError, setSendError] = useState("");
   const [submittedSummary, setSubmittedSummary] = useState(null);
 
   const handleChange = (e) => {
@@ -190,10 +192,13 @@ const ContactSection = () => {
       return;
     }
 
+    setSendError("");
     setIsConfirmOpen(true);
   };
 
-  const handleConfirmSend = () => {
+  const handleConfirmSend = async () => {
+    if (isSending) return;
+
     const payload = {
       fullName: formData.fullName.trim(),
       email: formData.email.trim(),
@@ -201,11 +206,44 @@ const ContactSection = () => {
       message: formData.message.trim(),
     };
 
-    setSubmittedSummary(payload);
-    setIsConfirmOpen(false);
-    setFormData(INITIAL_FORM);
-    setTouched({});
-    setErrors({});
+    const formattedMessage = [
+      `الاسم: ${payload.fullName}`,
+      `البريد الإلكتروني: ${payload.email}`,
+      `الهاتف / واتساب: ${payload.phone}`,
+      `الرسالة:\n${payload.message}`,
+    ].join("\n");
+
+    setIsSending(true);
+    setSendError("");
+
+    try {
+      const res = await fetch("/api/telegram", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: payload.fullName,
+          email: payload.email,
+          phone: payload.phone,
+          message: formattedMessage,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || data.ok === false) {
+        throw new Error(data.error || "تعذر إرسال الرسالة إلى تليجرام.");
+      }
+
+      setSubmittedSummary(payload);
+      setIsConfirmOpen(false);
+      setFormData(INITIAL_FORM);
+      setTouched({});
+      setErrors({});
+    } catch (err) {
+      setSendError(err.message || "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   const inputBaseClass =
@@ -331,12 +369,12 @@ const ContactSection = () => {
                       className="border border-[#438BFF]/50 bg-[#101528]/90 p-3.5 text-xs text-white"
                     >
                       <p className="font-display font-bold uppercase tracking-[0.18em] text-[#9BB8FF]">
-                        Message Confirmed &amp; Ready
+                        Message Sent Successfully
                       </p>
                       <p className="mt-1 leading-relaxed text-white/80">
                         Thank you,{" "}
                         <span className="font-semibold text-white">{submittedSummary.fullName}</span>.
-                        Your message details have been verified and prepared for delivery.
+                        Your message has been sent directly to Telegram.
                       </p>
                     </div>
                   )}
@@ -530,21 +568,32 @@ const ContactSection = () => {
               </div>
             </dl>
 
+            {sendError && (
+              <p role="alert" className="mt-3 text-xs text-[#F5A6FF]">
+                {sendError}
+              </p>
+            )}
+
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 type="button"
-                onClick={() => setIsConfirmOpen(false)}
-                className="cursor-pointer border border-white/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors duration-200 hover:border-[#438BFF]/60 hover:text-white"
+                disabled={isSending}
+                onClick={() => {
+                  setSendError("");
+                  setIsConfirmOpen(false);
+                }}
+                className="cursor-pointer border border-white/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors duration-200 hover:border-[#438BFF]/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Edit Message
               </button>
               <button
                 type="button"
+                disabled={isSending}
                 onClick={handleConfirmSend}
                 style={PRIMARY_BTN_BORDER}
-                className="cursor-pointer bg-[#050508] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#121626]"
+                className="cursor-pointer bg-[#050508] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#121626] disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Confirm &amp; Send
+                {isSending ? "Sending..." : "Confirm & Send"}
               </button>
             </div>
           </div>
