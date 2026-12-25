@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import Alhallaj from "../assets/images/Alhallaj.webp";
+import Alhallaj from "../assets/images/ALhallaj.webp";
 import AlhallajMobile from "../assets/images/alhallaj-mobile.webp";
 import Nexora from "../assets/images/Nexora.webp";
 import NexoraMobile from "../assets/images/nexora-mobile.webp";
