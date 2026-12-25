@@ -2,8 +2,11 @@ import CursorGlow from "../Components/CursorGlow";
 import ContactSection from "../Components/home/ContactSection";
 import ExpertiseSection from "../Components/home/ExpertiseSection";
 import HeroSection from "../Components/home/HeroSection";
+import ProcessSection from "../Components/home/ProcessSection";
 import SelectedWork from "../Components/home/SelectedWork";
+import ServicesSection from "../Components/home/ServicesSection";
 import TestimonialsSection from "../Components/home/TestimonialsSection";
+
 
 
 const Home = () => {
@@ -14,7 +17,10 @@ const Home = () => {
       <CursorGlow/>
       <SelectedWork/>
       <ExpertiseSection/>
+      <ServicesSection/>
+      <ProcessSection/>
       <ContactSection/>
+      
     </main>
   );
 };

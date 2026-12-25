@@ -1,0 +1,19 @@
+# Jana Darwish — Front-End Developer
+
+> Portfolio of Jana Darwish, a Front-End Developer specializing in responsive React interfaces, landing pages, e-commerce UI, and web platforms.
+
+- Name: Jana Darwish
+- Role: Front-End Developer
+- Focus: React, JavaScript, Tailwind CSS, Responsive Web Design, Front-End Architecture
+- Contact Email: jdarwish213@gmail.com
+- GitHub: https://github.com/jdarwish213-star
+- Website: https://janadarwish.dev/
+
+## Pages
+- Home: https://janadarwish.dev/
+- Projects: https://janadarwish.dev/projects
+
+## Selected Work
+- Modern Storefront Redesign (E-Commerce Experience): React, Vite, UI Systems — https://snapaholic-shop-chi.vercel.app/
+- Nexora Learning Platform (Learning Platform): React, Course Cards, Learning UX — https://nexora-elearning-platform.jdarwish213.workers.dev/
+- Alhallaj Sweets Platform (Sweets & Ordering Website): React, Tailwind CSS, Responsive UI — https://alhallaj-sweets-portfolio.jdarwish213.workers.dev/

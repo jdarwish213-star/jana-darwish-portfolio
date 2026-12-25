@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import HeroImage from "../../assets/images/hero3.png";
+import HeroImage from "../../assets/images/hero3.webp";
 
 const STYLES = `
 @keyframes hero-marquee { to { transform: translateX(-50%); } }
@@ -29,12 +29,9 @@ const LABEL_CLASS =
   "font-display scale-x-[0.88] whitespace-nowrap text-[clamp(11px,1.25vw,18px)] font-bold uppercase tracking-[0.24em] text-[#9BB8FF] sm:scale-x-[0.94] sm:tracking-[0.3em]";
 
 const ContourGlyph = ({ glyph }) => (
-  <span className="relative inline-block select-none">
+  <span aria-hidden="true" className="relative inline-block select-none">
     <span className="text-white">{glyph}</span>
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 drop-shadow-[0_0_6px_#8B5CF6]"
-    >
+    <span className="pointer-events-none absolute inset-0 drop-shadow-[0_0_6px_#8B5CF6]">
       <span className="hero-draw block">{glyph}</span>
     </span>
   </span>
@@ -114,6 +111,7 @@ const HeroSection = () => {
       </div>
 
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
@@ -123,24 +121,26 @@ const HeroSection = () => {
 
       <div className="pointer-events-none absolute left-5 top-20 z-30 sm:left-16 sm:top-28">
         <div className="hero-rise">
-          <div className={`${LABEL_CLASS} origin-left`}>
-            <ContourGlyph glyph="H" />
-            <span>ELLO, </span>
-            <ContourGlyph glyph="I" />
-            <span> </span>
-            <ContourGlyph glyph="A" />
-            <span>M</span>
-          </div>
+          <p className={`${LABEL_CLASS} origin-left`}>
+            <span className="sr-only">Hello, I am Jana Darwish</span>
+            <span aria-hidden="true">
+              <ContourGlyph glyph="H" />
+              <span>ELLO, </span>
+              <ContourGlyph glyph="I" />
+              <span> </span>
+              <ContourGlyph glyph="A" />
+              <span>M</span>
+            </span>
+          </p>
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 top-[40%] z-10 -translate-y-1/2 sm:top-1/2">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[40%] z-10 -translate-y-1/2 sm:top-1/2">
         <div className="hero-rise" style={{ animationDelay: ".25s" }}>
           <div className="hero-marquee flex w-max">
             {[0, 1, 2, 3].map((copy) => (
               <div
                 key={copy}
-                aria-hidden={copy > 0}
                 className="flex shrink-0 items-center gap-3 pr-3 sm:gap-5 sm:pr-5"
               >
                 <div className="hero-wave">
@@ -164,7 +164,7 @@ const HeroSection = () => {
             src={HeroImage}
             alt="Jana Darwish"
             fetchPriority="high"
-            className="h-full w-full translate-x-[calc(-3%-32px)] object-contain object-bottom min-[407px]:max-[639px]:origin-bottom min-[407px]:max-[639px]:scale-[1.14] sm:origin-bottom sm:translate-x-[calc(-6%-100px)] sm:scale-[1.1] lg:translate-x-[-19%] lg:scale-[1.07]"
+            className="h-full w-full translate-x-0 object-contain object-bottom min-[407px]:max-[639px]:origin-bottom min-[407px]:max-[639px]:scale-[1.14] sm:origin-bottom sm:translate-x-[calc(-6%-100px)] sm:scale-[1.1] lg:translate-x-[-19%] lg:scale-[1.07]"
             style={{
               filter:
                 "drop-shadow(0 0 14px rgba(168,85,247,0.25)) drop-shadow(0 12px 36px rgba(0,0,0,0.92))",
@@ -174,7 +174,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-t from-[#050508] to-transparent" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-t from-[#050508] to-transparent" />
 
       <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 flex flex-col items-center gap-3 px-5 text-center lg:left-1/2 lg:right-6 lg:bottom-14 lg:items-start lg:gap-5 lg:px-0 lg:text-left xl:left-[55%]">
         <div className="hero-rise" style={{ animationDelay: ".65s" }}>
@@ -185,13 +185,16 @@ const HeroSection = () => {
         </div>
 
         <div className="hero-rise lg:ml-6 xl:ml-10" style={{ animationDelay: ".75s" }}>
-          <div className={`${LABEL_CLASS} origin-center lg:origin-left`}>
-            <ContourGlyph glyph="F" />
-            <span>RONT-END </span>
-            <ContourGlyph glyph="D" />
-            <ContourGlyph glyph="E" />
-            <span>VELOPER</span>
-          </div>
+          <h1 className={`${LABEL_CLASS} origin-center lg:origin-left`}>
+            <span className="sr-only">Front-End Developer</span>
+            <span aria-hidden="true">
+              <ContourGlyph glyph="F" />
+              <span>RONT-END </span>
+              <ContourGlyph glyph="D" />
+              <ContourGlyph glyph="E" />
+              <span>VELOPER</span>
+            </span>
+          </h1>
         </div>
 
         <p

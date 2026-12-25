@@ -65,7 +65,7 @@ const ExpertiseSection = () => {
         <ul>
           {AREAS.map((area) => (
             <li key={area.title} data-aos="fade-up">
-              <div className="group relative grid grid-cols-1 gap-3 border-t border-white/10 py-7 md:grid-cols-2 md:gap-x-8 md:py-9 lg:grid-cols-12 lg:items-center">
+              <article className="group relative grid grid-cols-1 gap-3 border-t border-white/10 py-7 md:grid-cols-2 md:gap-x-8 md:py-9 lg:grid-cols-12 lg:items-center">
                 <span
                   aria-hidden="true"
                   className="pointer-events-none absolute left-0 top-[-1px] h-[2px] w-16 bg-gradient-to-r from-[#E800FF] to-[#438BFF] transition-all duration-500 group-hover:w-full motion-reduce:transition-none"
@@ -90,12 +90,12 @@ const ExpertiseSection = () => {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </article>
             </li>
           ))}
         </ul>
 
-        <div data-aos="fade-up">
+        <aside aria-label="Daily tools" data-aos="fade-up">
           <div className="group relative flex flex-col gap-3 border-y border-white/10 py-5 sm:flex-row sm:items-center sm:justify-between">
             <span
               aria-hidden="true"
@@ -122,7 +122,7 @@ const ExpertiseSection = () => {
               ))}
             </ul>
           </div>
-        </div>
+        </aside>
       </div>
     </section>
   );

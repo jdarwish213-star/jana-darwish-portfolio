@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { FaEnvelope, FaGithub, FaGlobe, FaWhatsapp } from "react-icons/fa";
+import { useEffect, useRef, useState } from "react";
+import { FaEnvelope, FaGithub, FaGlobe, FaTelegramPlane } from "react-icons/fa";
 
 const CONTACT_CHANNELS = [
   {
@@ -10,10 +10,10 @@ const CONTACT_CHANNELS = [
     external: false,
   },
   {
-    label: "WhatsApp Inquiry",
+    label: "Telegram Inquiry",
     value: "Send message via form below",
     href: "#contact-form",
-    Icon: FaWhatsapp,
+    Icon: FaTelegramPlane,
     external: false,
   },
   {
@@ -148,6 +148,32 @@ const ContactSection = () => {
   const [sendError, setSendError] = useState("");
   const [submittedSummary, setSubmittedSummary] = useState(null);
 
+  const submitBtnRef = useRef(null);
+  const editModalBtnRef = useRef(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isConfirmOpen) {
+      wasOpenRef.current = true;
+      editModalBtnRef.current?.focus();
+
+      const handleKeyDown = (e) => {
+        if (e.key === "Escape" && !isSending) {
+          setSendError("");
+          setIsConfirmOpen(false);
+        }
+      };
+
+      window.addEventListener("keydown", handleKeyDown);
+      return () => window.removeEventListener("keydown", handleKeyDown);
+    }
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      submitBtnRef.current?.focus();
+    }
+  }, [isConfirmOpen, isSending]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     const updated = { ...formData, [name]: value };
@@ -219,7 +245,7 @@ const ContactSection = () => {
       const data = await res.json().catch(() => ({}));
 
       if (!res.ok || data.ok === false) {
-        throw new Error(data.error || "تعذر إرسال الرسالة إلى تليجرام.");
+        throw new Error(data.error || "Unable to send message to Telegram.");
       }
 
       setSubmittedSummary({
@@ -231,7 +257,7 @@ const ContactSection = () => {
       setTouched({});
       setErrors({});
     } catch (err) {
-      setSendError(err.message || "حدث خطأ أثناء الإرسال، يرجى المحاولة مرة أخرى.");
+      setSendError(err.message || "An error occurred while sending. Please try again.");
     } finally {
       setIsSending(false);
     }
@@ -244,7 +270,7 @@ const ContactSection = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative isolate w-full overflow-hidden bg-[#050508] py-12 text-white sm:py-16"
+      className="relative isolate w-full overflow-hidden bg-[#050508] py-14 text-white sm:py-20"
     >
       <style>{FIELD_STYLES}</style>
 
@@ -252,8 +278,9 @@ const ContactSection = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            "radial-gradient(ellipse 55% 45% at 15% 20%, rgba(139,92,246,0.15) 0%, transparent 72%), radial-gradient(ellipse 55% 45% at 88% 82%, rgba(67,139,255,0.14) 0%, transparent 72%)",
+          backgroundImage:
+            "linear-gradient(to bottom, #050508 0%, rgba(5, 5, 8, 0.72) 18%, rgba(5, 5, 8, 0.92) 100%), radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px), radial-gradient(ellipse 62% 46% at 22% 24%, rgba(232, 0, 255, 0.11) 0%, transparent 74%), radial-gradient(ellipse 62% 46% at 80% 78%, rgba(67, 139, 255, 0.13) 0%, transparent 74%)",
+          backgroundSize: "100% 100%, 24px 24px, 100% 100%, 100% 100%",
         }}
       />
 
@@ -325,7 +352,7 @@ const ContactSection = () => {
                 <span className="inline-flex items-center gap-1.5 font-semibold uppercase tracking-[0.16em] text-[#9BB8FF]">
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 rounded-full bg-[#D946EF] shadow-[0_0_8px_#D946EF]"
+                    className="h-2 w-2 bg-[#D946EF] shadow-[0_0_8px_#D946EF]"
                   />
                   <span>Remote &amp; Freelance</span>
                 </span>
@@ -498,6 +525,7 @@ const ContactSection = () => {
                     </p>
 
                     <button
+                      ref={submitBtnRef}
                       type="submit"
                       style={PRIMARY_BTN_BORDER}
                       className="cursor-pointer bg-[#050508] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-300 hover:bg-[#121626]"
@@ -567,6 +595,7 @@ const ContactSection = () => {
 
             <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
+                ref={editModalBtnRef}
                 type="button"
                 disabled={isSending}
                 onClick={() => {

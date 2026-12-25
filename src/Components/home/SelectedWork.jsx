@@ -1,4 +1,10 @@
 import { Link } from "react-router-dom";
+import Alhallaj from "../../assets/images/Alhallaj.webp";
+import AlhallajMobile from "../../assets/images/alhallaj-mobile.webp";
+import Nexora from "../../assets/images/Nexora.webp";
+import NexoraMobile from "../../assets/images/nexora-mobile.webp";
+import Snapaholic from "../../assets/images/Snapaholic.webp";
+import SnapaholicMobile from "../../assets/images/snapaholic-mobile.webp";
 
 const STYLES = `
 @keyframes work-arrow { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
@@ -6,34 +12,14 @@ const STYLES = `
 @media (prefers-reduced-motion: reduce) { .work-arrow { animation: none; } }
 `;
 
-const unsplash = (id, width, height) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&h=${height}&q=75`;
-
 const PROJECTS = [
   {
     id: 1,
     number: "01",
-    category: "Web Application",
-    title: "SaaS Analytics Dashboard",
-    desktopImage: unsplash("photo-1551288049-bebda4e38f71", 1200, 750),
-    mobileImage: unsplash("photo-1460925895917-afdab827c52f", 450, 950),
-    problem:
-      "Teams struggled to read dense metrics quickly across mobile and desktop screens.",
-    solution:
-      "Built a modular React dashboard with clear visual hierarchy, fast filtering, and responsive grids.",
-    result: "",
-    tags: ["React", "Tailwind CSS", "Responsive UI"],
-    caseStudyUrl: "",
-    liveUrl: "#",
-    codeUrl: "#",
-  },
-  {
-    id: 2,
-    number: "02",
     category: "E-Commerce Experience",
     title: "Modern Storefront Redesign",
-    desktopImage: unsplash("photo-1441986300917-64674bd600d8", 1200, 750),
-    mobileImage: unsplash("photo-1441984904996-e0b6ba687e04", 450, 950),
+    desktopImage: Snapaholic,
+    mobileImage: SnapaholicMobile,
     problem:
       "Slow page loads and cluttered product layouts were hurting browsing flow on smaller devices.",
     solution:
@@ -41,25 +27,39 @@ const PROJECTS = [
     result: "",
     tags: ["React", "Vite", "UI Systems"],
     caseStudyUrl: "",
-    liveUrl: "#",
-    codeUrl: "#",
+    liveUrl: "https://snapaholic-shop-chi.vercel.app/",
+  },
+  {
+    id: 2,
+    number: "02",
+    category: "Learning Platform",
+    title: "Nexora Learning Platform",
+    desktopImage: Nexora,
+    mobileImage: NexoraMobile,
+    problem:
+      "Learners often get lost hunting across scattered sections before finding the right course and enrollment details.",
+    solution:
+      "Built an easy-to-navigate learning platform that guides learners directly, with structured course cards showing the instructor, duration, and payment options.",
+    result: "",
+    tags: ["React", "Course Cards", "Learning UX"],
+    caseStudyUrl: "",
+    liveUrl: "https://nexora-elearning-platform.jdarwish213.workers.dev/",
   },
   {
     id: 3,
     number: "03",
-    category: "Brand & Product Site",
-    title: "Interactive Landing Platform",
-    desktopImage: unsplash("photo-1467232004584-a241de8bcf5d", 1200, 750),
-    mobileImage: unsplash("photo-1498050108023-c5249f4df085", 450, 950),
+    category: "Sweets & Ordering Website",
+    title: "Alhallaj Sweets Platform",
+    desktopImage: Alhallaj,
+    mobileImage: AlhallajMobile,
     problem:
-      "Static marketing pages failed to highlight product value or guide visitors toward action.",
+      "The shop handled heavy order volume and needed a clear, easy-to-use website for services and ordering without friction.",
     solution:
-      "Designed and coded smooth scroll reveals, clear CTA hierarchy, and balanced dark-theme contrast.",
+      "Built a responsive ordering experience showcasing multiple sweet items with smooth navigation across mobile and desktop.",
     result: "",
-    tags: ["React", "CSS Animations", "UX Polish"],
+    tags: ["React", "Tailwind CSS", "Responsive UI"],
     caseStudyUrl: "",
-    liveUrl: "#",
-    codeUrl: "#",
+    liveUrl: "https://alhallaj-sweets-portfolio.jdarwish213.workers.dev/",
   },
 ];
 
@@ -73,13 +73,8 @@ const PRIMARY_BUTTON_BORDER = {
 const BUTTON_CLASS =
   "px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9BB8FF]";
 
-const fallbackTo = (seed, width, height) => (e) => {
-  e.currentTarget.onerror = null;
-  e.currentTarget.src = `https://picsum.photos/seed/${seed}/${width}/${height}`;
-};
-
 const ProjectPreview = ({ project, isReversed }) => (
-  <div className="group relative w-full pb-6 sm:pb-8">
+  <figure className="group relative m-0 w-full pb-6 sm:pb-8">
     <div
       className={`w-[90%] overflow-hidden rounded-lg border border-white/15 bg-[#0B0D14] shadow-[0_18px_50px_rgba(139,92,246,0.2)] ${
         isReversed ? "ml-auto" : "mr-auto"
@@ -95,7 +90,6 @@ const ProjectPreview = ({ project, isReversed }) => (
           src={project.desktopImage}
           alt={`${project.title} on desktop`}
           loading="lazy"
-          onError={fallbackTo(`desktop-${project.id}`, 1200, 750)}
           className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transition-none"
         />
       </div>
@@ -110,11 +104,10 @@ const ProjectPreview = ({ project, isReversed }) => (
         src={project.mobileImage}
         alt={`${project.title} on mobile`}
         loading="lazy"
-        onError={fallbackTo(`mobile-${project.id}`, 450, 950)}
         className="h-full w-full object-cover object-top"
       />
     </div>
-  </div>
+  </figure>
 );
 
 const SelectedWork = () => {
@@ -136,7 +129,7 @@ const SelectedWork = () => {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-8">
-        <div
+        <header
           data-aos="fade-up"
           className="mb-12 flex flex-col justify-between gap-4 sm:mb-20 md:flex-row md:items-end"
         >
@@ -156,7 +149,7 @@ const SelectedWork = () => {
             A closer look at how I approach real front-end challenges, from the problem behind each
             interface to the React architecture that solves it.
           </p>
-        </div>
+        </header>
 
         <div className="flex flex-col gap-20 sm:gap-28">
           {PROJECTS.map((project, index) => {
@@ -235,16 +228,12 @@ const SelectedWork = () => {
                     )}
                     <a
                       href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className={`${BUTTON_CLASS} bg-[#0B0D14]/90 text-white/95 hover:bg-[#121626]`}
                       style={PRIMARY_BUTTON_BORDER}
                     >
                       Live Preview
-                    </a>
-                    <a
-                      href={project.codeUrl}
-                      className={`${BUTTON_CLASS} border border-white/15 text-white/80 hover:border-[#438BFF]/60 hover:text-white`}
-                    >
-                      Source Code
                     </a>
                   </div>
                 </div>
