@@ -274,11 +274,12 @@ const ContactSection = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby="confirm-modal-title"
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+            style={{ zIndex: 2147483647 }}
+            className="fixed top-0 left-0 right-0 bottom-0 flex h-[100dvh] w-screen items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-xs"
           >
             <div
               style={CARD_BORDER}
-              className="w-full max-w-lg bg-[#0B0D14] p-6 text-white shadow-[0_24px_70px_rgba(139,92,246,0.28)] sm:p-7"
+              className="my-auto w-full max-w-lg bg-[#0B0D14] p-6 text-white shadow-[0_24px_70px_rgba(139,92,246,0.28)] sm:p-7"
             >
               <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#9BB8FF]">
                 Confirmation Required
