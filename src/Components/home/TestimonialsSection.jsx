@@ -4,26 +4,26 @@ const TESTIMONIALS = [
   {
     id: 1,
     quote:
-      "Jana translated complex UI requirements into a fast, responsive React interface ahead of schedule. Every interaction felt smooth across desktop and mobile without compromising visual detail.",
-    name: "Tariq Al-Mansoor",
-    role: "Product Lead",
-    work: "SaaS Analytics Dashboard",
+      "Jana has a keen visual eye and a remarkable ability to translate ideas into smooth and attractive digital interfaces. During her training period with us, she demonstrated good command of the basics of user experience and interface (UX/UI), a clear commitment to quality and delivery dates, and high flexibility in working within the team and developing designs according to feedback. A real and promising addition to any design team.",
+    name: "eng. Danny Wehbi",
+    role: "CEO | Mary4tech",
+    work: "Training Projects",
   },
   {
     id: 2,
     quote:
-      "Working with Jana on our storefront redesign raised the bar for both performance and layout consistency. She turns design specs into clean, maintainable components quickly.",
-    name: "Nadia Haddad",
-    role: "Design Systems Manager",
-    work: "E-Commerce Web App",
+      "Collaborating with Jana was straightforward from day one. She listens carefully to technical and product requirements, structures components cleanly, and turns rough concepts into responsive, easy-to-use interfaces without unnecessary complexity.",
+    name: "Sidra Raydan",
+    role: "Electrical Engineer",
+    work: "Web Interface & UI",
   },
   {
     id: 3,
     quote:
-      "She has a sharp eye for responsive behavior and micro-interactions. Our landing pages loaded faster and converted better right after moving to her React implementation.",
-    name: "Karim Mansouri",
-    role: "Founder & CTO",
-    work: "Marketing & Product Site",
+      "Looking through Jana's portfolio and live demos, her attention to visual balance, clean layout, and responsive details really stands out. Every project feels well-structured and thoughtfully built for a smooth user experience.",
+    name: "Yara Allam",
+    role: "Biomedical Engineering Student",
+    work: "Portfolio Review",
   },
 ];
 

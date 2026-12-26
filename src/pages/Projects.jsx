@@ -16,7 +16,7 @@ const CATEGORIES = ["All", "E-Commerce", "EdTech", "Food & Ordering", "Real Esta
 const PAGE_SIZE = 3;
 
 const PROJECTS_LIST = [
-    {
+  {
     id: 1,
     number: "01",
     categoryLabel: "Real Estate",
@@ -94,7 +94,6 @@ const PROJECTS_LIST = [
     tags: ["React", "Tailwind CSS", "Ordering UX"],
     liveUrl: "https://alhallaj-sweets-portfolio.jdarwish213.workers.dev/",
   },
-  
 ];
 
 const PRIMARY_BUTTON_BORDER = {
@@ -117,14 +116,12 @@ const STYLES = `
 }
 `;
 
-const DeviceMockup = ({ project, isLeft }) => (
+const DeviceMockup = ({ project }) => (
   <figure className="group relative m-0 w-full pb-5 sm:pb-6">
     <div
-      className={`w-[88%] overflow-hidden rounded-lg border border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)] ${
-        isLeft ? "mr-auto" : "ml-auto"
-      }`}
+      className="mr-auto w-[88%] overflow-hidden rounded-lg border border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)]"
       style={{
-        borderLeft: isLeft ? "4px solid #E800FF" : "4px solid #438BFF",
+        borderLeft: "4px solid #E800FF",
       }}
     >
       <div
@@ -139,21 +136,17 @@ const DeviceMockup = ({ project, isLeft }) => (
       <div className="aspect-[16/10] max-h-52 w-full overflow-hidden bg-[#06080F]">
         <img
           src={project.desktopImage}
-          alt={`${project.title} on desktop`}
+          alt={`${project.title} desktop interface preview`}
           loading="lazy"
           className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
         />
       </div>
     </div>
 
-    <div
-      className={`absolute bottom-0 aspect-[9/19] w-[23%] overflow-hidden rounded-[13px] border-[2.5px] border-[#1B1E2B] bg-[#0B0D14] shadow-[0_14px_30px_rgba(0,0,0,0.82)] ring-1 ring-white/20 sm:rounded-[18px] sm:border-[3px] ${
-        isLeft ? "right-0" : "left-0"
-      }`}
-    >
+    <div className="absolute bottom-0 right-0 aspect-[9/19] w-[23%] overflow-hidden rounded-[13px] border-[2.5px] border-[#1B1E2B] bg-[#0B0D14] shadow-[0_14px_30px_rgba(0,0,0,0.82)] ring-1 ring-white/20 sm:rounded-[18px] sm:border-[3px]">
       <img
         src={project.mobileImage}
-        alt={`${project.title} on mobile`}
+        alt={`${project.title} mobile interface preview`}
         loading="lazy"
         className="h-full w-full object-cover object-top"
       />
@@ -243,32 +236,33 @@ const Projects = () => {
           </p>
         </header>
 
-        <div
-          role="tablist"
+        <nav
           aria-label="Project categories"
           className="mb-10 flex flex-wrap items-center justify-center gap-2"
         >
-          {CATEGORIES.map((category) => {
-            const isActive = selectedCategory === category;
-            return (
-              <button
-                key={category}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                onClick={() => handleCategoryChange(category)}
-                className={`cursor-pointer px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 ${
-                  isActive
-                    ? "bg-[#121626] text-white"
-                    : "border border-white/15 bg-white/[0.02] text-white/70 hover:border-[#438BFF]/60 hover:text-white"
-                }`}
-                style={isActive ? PRIMARY_BUTTON_BORDER : undefined}
-              >
-                {category}
-              </button>
-            );
-          })}
-        </div>
+          <div role="tablist" aria-label="Filter projects by category" className="flex flex-wrap items-center justify-center gap-2">
+            {CATEGORIES.map((category) => {
+              const isActive = selectedCategory === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleCategoryChange(category)}
+                  className={`cursor-pointer px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] transition-colors duration-300 ${
+                    isActive
+                      ? "bg-[#121626] text-white"
+                      : "border border-white/15 bg-white/[0.02] text-white/70 hover:border-[#438BFF]/60 hover:text-white"
+                  }`}
+                  style={isActive ? PRIMARY_BUTTON_BORDER : undefined}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </nav>
 
         <div ref={timelineRef} className="relative scroll-mt-24 py-2">
           <div
@@ -285,8 +279,9 @@ const Projects = () => {
               const isLeft = index % 2 === 0;
 
               return (
-                <div
+                <article
                   key={project.id}
+                  aria-labelledby={`project-title-${project.id}`}
                   className="relative grid grid-cols-1 items-center lg:grid-cols-2"
                 >
                   <span
@@ -306,7 +301,7 @@ const Projects = () => {
                         : "lg:col-start-2 lg:ml-14 lg:justify-self-end"
                     }`}
                   >
-                    <DeviceMockup project={project} isLeft={isLeft} />
+                    <DeviceMockup project={project} />
 
                     <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[0.2em]">
                       <span
@@ -319,7 +314,10 @@ const Projects = () => {
                       <span className="text-[#9BB8FF]">{project.categoryLabel}</span>
                     </div>
 
-                    <h2 className="font-display mt-1 text-sm font-bold uppercase tracking-[0.08em] text-white sm:text-base">
+                    <h2
+                      id={`project-title-${project.id}`}
+                      className="font-display mt-1 text-sm font-bold uppercase tracking-[0.08em] text-white sm:text-base"
+                    >
                       {project.title}
                     </h2>
 
@@ -356,13 +354,13 @@ const Projects = () => {
                       )}
                     </div>
                   </div>
-                </div>
+                </article>
               );
             })}
           </div>
 
           {selectedCategory === "All" && totalPages > 1 && (
-            <div className="mt-10 flex items-center justify-center gap-3">
+            <nav aria-label="Projects pagination" className="mt-10 flex items-center justify-center gap-3">
               {safePage > 0 && (
                 <button
                   type="button"
@@ -386,7 +384,7 @@ const Projects = () => {
                   </span>
                 </button>
               )}
-            </div>
+            </nav>
           )}
         </div>
       </div>
