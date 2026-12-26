@@ -111,15 +111,23 @@ const STYLES = `
 .timeline-beam {
   animation: timelinePulse 3.2s ease-in-out infinite;
 }
+.outline-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #8B5CF6;
+  background: linear-gradient(to right, #E800FF, #8B5CF6, #438BFF) bottom / 100% var(--fill, 0%) no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
 @media (prefers-reduced-motion: reduce) {
   .timeline-beam { animation: none; }
+  .outline-word { background-size: 100% 100%; }
 }
 `;
 
 const DeviceMockup = ({ project }) => (
-  <figure className="group relative m-0 w-full pb-5 sm:pb-6">
+  <figure className="group relative m-0 w-full pb-7 sm:pb-9">
     <div
-      className="mr-auto w-[88%] overflow-hidden rounded-lg border border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)]"
+      className="mr-auto w-[88%] lg:w-[95%] overflow-hidden rounded-lg border border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)]"
       style={{
         borderLeft: "4px solid #E800FF",
       }}
@@ -133,7 +141,7 @@ const DeviceMockup = ({ project }) => (
         <span className="h-1.5 w-1.5 rounded-full bg-[#438BFF]" />
       </div>
 
-      <div className="aspect-[16/10] max-h-52 w-full overflow-hidden bg-[#06080F]">
+      <div className="aspect-[16/10] max-h-52 w-full overflow-hidden bg-[#06080F] lg:max-h-72">
         <img
           src={project.desktopImage}
           alt={`${project.title} desktop interface preview`}
@@ -143,7 +151,7 @@ const DeviceMockup = ({ project }) => (
       </div>
     </div>
 
-    <div className="absolute bottom-0 right-0 aspect-[9/19] w-[23%] overflow-hidden rounded-[13px] border-[3px] border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)] sm:rounded-[18px] sm:border-[3.5px]">
+    <div className="absolute -bottom-2 right-0 aspect-[9/19] w-[23%] overflow-hidden rounded-[13px] border-[3px] border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)] sm:-bottom-3 sm:rounded-[18px] sm:border-[3.5px] lg:w-[24%]">
       <img
         src={project.mobileImage}
         alt={`${project.title} mobile interface preview`}
@@ -175,6 +183,30 @@ const Projects = () => {
     selectedCategory === "All"
       ? filteredProjects.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE)
       : filteredProjects;
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const height = window.innerHeight;
+      timelineRef.current?.querySelectorAll(".outline-word").forEach((word) => {
+        const progress = (height * 0.85 - word.getBoundingClientRect().top) / (height * 0.45);
+        word.style.setProperty("--fill", `${Math.min(1, Math.max(0, progress)) * 100}%`);
+      });
+    };
+    const requestUpdate = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
+  }, [selectedCategory, safePage]);
 
   const handleCategoryChange = (category) => {
     setSelectedCategory(category);
@@ -298,16 +330,37 @@ const Projects = () => {
                   />
 
                   <div
+                    aria-hidden="true"
+                    className={`hidden lg:row-start-1 lg:flex lg:h-full lg:items-center lg:justify-center ${
+                      isLeft ? "lg:col-start-2" : "lg:col-start-1"
+                    }`}
+                  >
+                    <div className="text-center">
+                      <span className="font-display block text-xl font-bold tracking-[0.4em] text-[#D946EF]">
+                        {project.number}
+                      </span>
+                      <span className="outline-word font-display mt-3 block text-[clamp(2.5rem,4.6vw,4rem)] font-bold uppercase leading-[1.1] tracking-[0.04em]">
+                        {project.categoryLabel.split(" ").map((word) => (
+                          <span key={word} className="block">
+                            {word}
+                          </span>
+                        ))}
+                      </span>
+                      <span className="mx-auto mt-5 block h-[3px] w-20 bg-gradient-to-r from-[#E800FF] to-[#438BFF]" />
+                    </div>
+                  </div>
+
+                  <div
                     data-aos={isLeft ? "fade-right" : "fade-left"}
-                    className={`group relative ml-9 max-w-lg lg:ml-0 ${
+                    className={`group relative ml-9 max-w-lg lg:ml-0 lg:row-start-1 lg:w-full lg:max-w-none ${
                       isLeft
-                        ? "lg:col-start-1 lg:mr-14 lg:justify-self-start"
-                        : "lg:col-start-2 lg:ml-14 lg:justify-self-end"
+                        ? "lg:col-start-1 lg:pr-10"
+                        : "lg:col-start-2 lg:pl-10"
                     }`}
                   >
                     <DeviceMockup project={project} />
 
-                    <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[0.2em]">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[0.2em] lg:sr-only">
                       <span
                         className="font-mono"
                         style={{ color: isLeft ? "#E800FF" : "#438BFF" }}

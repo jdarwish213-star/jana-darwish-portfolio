@@ -303,11 +303,11 @@ const ServicesSection = () => {
               <div className="flex aspect-square w-[125px] rotate-45 items-center justify-center border border-[#438BFF]/80 bg-[#0B0D14] shadow-[0_0_35px_rgba(67,139,255,0.16),inset_0_0_25px_rgba(67,139,255,0.06)] sm:w-[145px] xl:w-[145px]">
                 <div className="-rotate-45 text-center">
                   <span className="font-display text-[10px] font-bold uppercase tracking-[0.2em] text-[#9BB8FF]">
-                    What I
+                    Front-End
                   </span>
 
                   <span className="font-display mt-2 block text-sm font-bold uppercase tracking-[0.12em] text-white xl:text-base">
-                    Deliver
+                    Solutions
                   </span>
 
                   <span className="mx-auto mt-3 block h-[2px] w-9 bg-gradient-to-r from-[#E800FF] to-[#438BFF]" />
