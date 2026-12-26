@@ -96,7 +96,7 @@ const ProjectPreview = ({ project, isReversed }) => (
     </div>
 
     <div
-      className={`absolute bottom-0 aspect-[9/19] w-[22%] overflow-hidden rounded-[14px] border-[3px] border-[#1B1E2B] bg-[#0B0D14] shadow-[0_14px_35px_rgba(0,0,0,0.75)] ring-1 ring-white/20 sm:rounded-[22px] sm:border-4 ${
+      className={`absolute bottom-0 aspect-[9/19] w-[22%] overflow-hidden rounded-[14px] border-[3px] border-white/15 bg-[#0B0D14] shadow-[0_14px_35px_rgba(0,0,0,0.75)] ring-1 ring-white/20 sm:rounded-[22px] sm:border-4 ${
         isReversed ? "left-0" : "right-0"
       }`}
     >

@@ -143,7 +143,7 @@ const DeviceMockup = ({ project }) => (
       </div>
     </div>
 
-    <div className="absolute bottom-0 right-0 aspect-[9/19] w-[23%] overflow-hidden rounded-[13px] border-[2.5px] border-[#1B1E2B] bg-[#0B0D14] shadow-[0_14px_30px_rgba(0,0,0,0.82)] ring-1 ring-white/20 sm:rounded-[18px] sm:border-[3px]">
+    <div className="absolute bottom-0 right-0 aspect-[9/19] w-[23%] overflow-hidden rounded-[13px] border-[3px] border-white/15 bg-[#0B0D14] shadow-[0_16px_42px_rgba(139,92,246,0.2)] sm:rounded-[18px] sm:border-[3.5px]">
       <img
         src={project.mobileImage}
         alt={`${project.title} mobile interface preview`}
@@ -240,7 +240,11 @@ const Projects = () => {
           aria-label="Project categories"
           className="mb-10 flex flex-wrap items-center justify-center gap-2"
         >
-          <div role="tablist" aria-label="Filter projects by category" className="flex flex-wrap items-center justify-center gap-2">
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-wrap items-center justify-center gap-2"
+          >
             {CATEGORIES.map((category) => {
               const isActive = selectedCategory === category;
               return (
@@ -360,7 +364,10 @@ const Projects = () => {
           </div>
 
           {selectedCategory === "All" && totalPages > 1 && (
-            <nav aria-label="Projects pagination" className="mt-10 flex items-center justify-center gap-3">
+            <nav
+              aria-label="Projects pagination"
+              className="mt-10 flex items-center justify-center gap-3"
+            >
               {safePage > 0 && (
                 <button
                   type="button"
