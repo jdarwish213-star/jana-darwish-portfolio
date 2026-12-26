@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { FaEnvelope, FaGithub, FaGlobe, FaTelegramPlane } from "react-icons/fa";
 
 const CONTACT_CHANNELS = [
@@ -265,6 +266,90 @@ const ContactSection = () => {
 
   const inputBaseClass =
     "contact-field w-full px-3.5 py-2.5 text-sm text-white placeholder:text-white/35 focus:outline-none";
+
+  const confirmModal =
+    isConfirmOpen && typeof document !== "undefined"
+      ? createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirm-modal-title"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
+          >
+            <div
+              style={CARD_BORDER}
+              className="w-full max-w-lg bg-[#0B0D14] p-6 text-white shadow-[0_24px_70px_rgba(139,92,246,0.28)] sm:p-7"
+            >
+              <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#9BB8FF]">
+                Confirmation Required
+              </p>
+              <h3
+                id="confirm-modal-title"
+                className="font-display mt-1 text-xl font-bold uppercase tracking-[0.1em] text-white"
+              >
+                Confirm Sending Message?
+              </h3>
+              <p className="mt-2 text-xs leading-relaxed text-white/70">
+                Please verify your details before sending:
+              </p>
+
+              <dl className="mt-4 space-y-2.5 border-y border-white/10 py-4 text-xs">
+                <div className="flex justify-between gap-4">
+                  <dt className="uppercase tracking-[0.14em] text-white/55">Name</dt>
+                  <dd className="text-right font-medium text-white">{formData.fullName.trim()}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="uppercase tracking-[0.14em] text-white/55">Email</dt>
+                  <dd className="text-right font-medium text-white">{formData.email.trim()}</dd>
+                </div>
+                {formData.phone.trim() && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="uppercase tracking-[0.14em] text-white/55">Phone</dt>
+                    <dd className="text-right font-medium text-white">{formData.phone.trim()}</dd>
+                  </div>
+                )}
+                <div className="pt-1">
+                  <dt className="mb-1 uppercase tracking-[0.14em] text-white/55">Message</dt>
+                  <dd className="max-h-28 overflow-y-auto bg-[#050508]/80 p-2.5 text-white/85">
+                    {formData.message.trim()}
+                  </dd>
+                </div>
+              </dl>
+
+              {sendError && (
+                <p role="alert" className="mt-3 text-xs text-[#F5A6FF]">
+                  {sendError}
+                </p>
+              )}
+
+              <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                <button
+                  ref={editModalBtnRef}
+                  type="button"
+                  disabled={isSending}
+                  onClick={() => {
+                    setSendError("");
+                    setIsConfirmOpen(false);
+                  }}
+                  className="cursor-pointer border border-white/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors duration-200 hover:border-[#438BFF]/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  Edit Message
+                </button>
+                <button
+                  type="button"
+                  disabled={isSending}
+                  onClick={handleConfirmSend}
+                  style={PRIMARY_BTN_BORDER}
+                  className="cursor-pointer bg-[#050508] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#121626] disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isSending ? "Sending..." : "Confirm & Send"}
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null;
 
   return (
     <section
@@ -540,85 +625,7 @@ const ContactSection = () => {
         </div>
       </div>
 
-      {isConfirmOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="confirm-modal-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
-        >
-          <div
-            style={CARD_BORDER}
-            className="w-full max-w-lg bg-[#0B0D14] p-6 text-white shadow-[0_24px_70px_rgba(139,92,246,0.28)] sm:p-7"
-          >
-            <p className="font-display text-[11px] font-bold uppercase tracking-[0.22em] text-[#9BB8FF]">
-              Confirmation Required
-            </p>
-            <h3
-              id="confirm-modal-title"
-              className="font-display mt-1 text-xl font-bold uppercase tracking-[0.1em] text-white"
-            >
-              Confirm Sending Message?
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-white/70">
-              Please verify your details before sending:
-            </p>
-
-            <dl className="mt-4 space-y-2.5 border-y border-white/10 py-4 text-xs">
-              <div className="flex justify-between gap-4">
-                <dt className="uppercase tracking-[0.14em] text-white/55">Name</dt>
-                <dd className="text-right font-medium text-white">{formData.fullName.trim()}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="uppercase tracking-[0.14em] text-white/55">Email</dt>
-                <dd className="text-right font-medium text-white">{formData.email.trim()}</dd>
-              </div>
-              {formData.phone.trim() && (
-                <div className="flex justify-between gap-4">
-                  <dt className="uppercase tracking-[0.14em] text-white/55">Phone</dt>
-                  <dd className="text-right font-medium text-white">{formData.phone.trim()}</dd>
-                </div>
-              )}
-              <div className="pt-1">
-                <dt className="mb-1 uppercase tracking-[0.14em] text-white/55">Message</dt>
-                <dd className="max-h-28 overflow-y-auto bg-[#050508]/80 p-2.5 text-white/85">
-                  {formData.message.trim()}
-                </dd>
-              </div>
-            </dl>
-
-            {sendError && (
-              <p role="alert" className="mt-3 text-xs text-[#F5A6FF]">
-                {sendError}
-              </p>
-            )}
-
-            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-              <button
-                ref={editModalBtnRef}
-                type="button"
-                disabled={isSending}
-                onClick={() => {
-                  setSendError("");
-                  setIsConfirmOpen(false);
-                }}
-                className="cursor-pointer border border-white/15 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 transition-colors duration-200 hover:border-[#438BFF]/60 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                Edit Message
-              </button>
-              <button
-                type="button"
-                disabled={isSending}
-                onClick={handleConfirmSend}
-                style={PRIMARY_BTN_BORDER}
-                className="cursor-pointer bg-[#050508] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white transition-colors duration-200 hover:bg-[#121626] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {isSending ? "Sending..." : "Confirm & Send"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {confirmModal}
     </section>
   );
 };
